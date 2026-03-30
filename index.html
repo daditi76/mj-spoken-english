@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MJ Spoken English Classes | Boost Your Child's English Confidence</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefcf5;
+      color: #1e2a41;
+      scroll-behavior: smooth;
+      line-height: 1.4;
+    }
+
+    /* Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      padding: 0.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      transition: all 0.2s;
+    }
+
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #2b6ef0, #f9b81b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #f4a261;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e2a41;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #f9b81b;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* Buttons & globals */
+    .btn-primary {
+      background: #f9b81b;
+      color: #1e2a41;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      font-size: 1rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .btn-primary:hover {
+      background: #ffcd4a;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: #2b6ef0;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-secondary:hover {
+      background: #1e55c2;
+      transform: translateY(-2px);
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25d366;
+      color: white;
+      border-radius: 50px;
+      padding: 12px 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 999;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+    .whatsapp-float i {
+      font-size: 1.6rem;
+    }
+    .whatsapp-float:hover {
+      background: #128C7E;
+      transform: scale(1.02);
+    }
+
+    /* sections */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+    .section-title span {
+      background: linear-gradient(120deg, #f9b81b, #ffde9e);
+      padding: 0 0.5rem;
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      color: #1e2a41;
+    }
+    .hero-highlight {
+      color: #f9b81b;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      margin: 1rem 0 1.5rem;
+      color: #2c3e50;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .fun-badges {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .fun-badges span {
+      background: #fff1df;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .hero-image {
+      flex: 1;
+      text-align: center;
+    }
+    .hero-image i {
+      font-size: 12rem;
+      color: #f9b81b;
+      filter: drop-shadow(8px 8px 12px rgba(0,0,0,0.1));
+    }
+
+    /* cards (courses & pricing) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .course-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem 1rem;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      transition: 0.2s;
+      border: 1px solid #ffe6bf;
+    }
+    .course-card i {
+      font-size: 2.6rem;
+      background: #fef2e0;
+      padding: 0.7rem;
+      border-radius: 60px;
+      color: #f9b81b;
+      margin-bottom: 1rem;
+    }
+    .course-card h3 {
+      font-size: 1.6rem;
+      margin: 0.5rem 0;
+    }
+    .pricing-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: 0.2s;
+    }
+    .pricing-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #2b6ef0;
+      margin: 1rem 0;
+    }
+    .pricing-card ul {
+      list-style: none;
+      margin: 1rem 0;
+    }
+    .pricing-card li {
+      margin: 0.6rem 0;
+    }
+    .badge-online {
+      background: #e9f7ef;
+      color: #2c6e2c;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    /* testimonials */
+    .testimonials-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .testi-card {
+      background: white;
+      border-radius: 1.8rem;
+      padding: 1.6rem;
+      max-width: 320px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+      border-left: 6px solid #f9b81b;
+    }
+    .testi-card i {
+      color: #ffcd4a;
+      margin-bottom: 0.5rem;
+    }
+    .testi-card p {
+      font-style: italic;
+    }
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+    .contact-info, .contact-form {
+      flex: 1;
+    }
+    .contact-info i {
+      width: 35px;
+      color: #f9b81b;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #ffddb0;
+      border-radius: 40px;
+      font-family: inherit;
+      background: #fffbf5;
+    }
+    textarea {
+      border-radius: 24px;
+      resize: vertical;
+    }
+    footer {
+      background: #1e2a41;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    @media (max-width: 800px) {
+      .navbar {
+        flex-direction: row;
+        padding: 1rem;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 2rem 1.2rem;
+      }
+      .whatsapp-float {
+        padding: 10px 16px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+    hr {
+      margin: 1rem 0;
+    }
+    .inline-icon {
+      margin-right: 8px;
+    }
+    .batch-note {
+      text-align: center;
+      background: #fff0db;
+      padding: 8px;
+      border-radius: 60px;
+      margin-top: 20px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Navbar -->
+<nav class="navbar">
+  <div class="logo">
+    <h1>MJ Spoken English</h1>
+    <p>✨ confidence starts here</p>
+  </div>
+  <div class="menu-toggle" id="mobile-menu">
+    <i class="fas fa-bars"></i>
+  </div>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/917989025795?text=Hello%20MJ%2C%20I'm%20interested%20in%20summer%20English%20classes%20for%20my%20child." class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i> Chat with MJ
+</a>
+
+<!-- HERO SECTION (Home) -->
+<section id="home">
+  <div class="container">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Boost Your Child’s <span class="hero-highlight">English Confidence</span> This Summer!</h1>
+        <p>✨ MJ is a Spoken English Expert with <strong>6 years of EdTech experience</strong> & students thriving in Australia. Fun quizzes, practice sheets & real conversations — your child will love learning!</p>
+        <div class="hero-buttons">
+          <a href="#pricing" class="btn-primary"><i class="fas fa-star"></i> Enroll Now</a>
+          <a href="#contact" class="btn-secondary"><i class="fas fa-comment"></i> Contact Us</a>
+        </div>
+        <div class="fun-badges">
+          <span><i class="fas fa-quiz"></i> Interactive Quizzes</span>
+          <span><i class="fas fa-file-alt"></i> Practice Sheets</span>
+          <span><i class="fas fa-comments"></i> Daily Conversations</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <i class="fas fa-chalkboard-user"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" style="background: #fff8ef;">
+  <div class="container">
+    <h2 class="section-title">👩‍🏫 About <span>MJ Mam</span></h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
+      <div style="flex:1; text-align: center;">
+        <i class="fas fa-smile-wink" style="font-size: 7rem; color:#f9b81b;"></i>
+      </div>
+      <div style="flex:2;">
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">Meet MJ – a friendly, passionate English trainer with <strong>6+ years of EdTech expertise</strong> and a heart for young learners. She has helped hundreds of students in India and Australia speak with clarity and confidence.</p>
+        <p>✅ Engaging & easy learning methods: storytelling, gamified grammar, role plays, and personalized attention. MJ believes every child is unique — she makes learning joyful, not stressful!</p>
+        <p>✅ <i class="fas fa-globe"></i> Students from Australia, India, UAE — proven track record.</p>
+        <p>✅ Patient, motivating, and loved by parents & kids alike.</p>
+        <a href="#courses" class="btn-primary" style="margin-top: 1rem; display: inline-block;">Explore Courses <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES SECTION -->
+<section id="courses">
+  <div class="container">
+    <h2 class="section-title">📚 Our <span>Summer Courses</span></h2>
+    <div class="cards-grid">
+      <div class="course-card"><i class="fas fa-spell-check"></i><h3>Grammar</h3><p>Master tenses, sentence structure & parts of speech with fun drills.</p></div>
+      <div class="course-card"><i class="fas fa-microphone-alt"></i><h3>Pronunciation</h3><p>Clear speech, accent neutralization & phonics activities.</p></div>
+      <div class="course-card"><i class="fas fa-book-open"></i><h3>Vocabulary</h3><p>Word games, synonyms, idioms to enrich daily conversation.</p></div>
+      <div class="course-card"><i class="fas fa-pen-fancy"></i><h3>Writing Skills</h3><p>Creative writing, essays & email etiquette made easy.</p></div>
+    </div>
+    <div class="batch-note">
+      <i class="fas fa-calendar-alt"></i> <strong>Online & Offline batches starting April 9th</strong> – Limited seats! Reserve yours today.
+    </div>
+  </div>
+</section>
+
+<!-- PRICING SECTION -->
+<section id="pricing" style="background: #fff8ef;">
+  <div class="container">
+    <h2 class="section-title">💰 Simple & <span>Flexible Pricing</span></h2>
+    <div class="cards-grid">
+      <div class="pricing-card">
+        <h3>🌟 Grades 1–5</h3>
+        <div class="price">₹250<span style="font-size:1rem;">/hour</span></div>
+        <ul><li><i class="fas fa-clock"></i> 60–75 min sessions</li><li><i class="fas fa-users"></i> Personal / Group classes</li><li><i class="fas fa-calendar-week"></i> Flexible scheduling</li></ul>
+      </div>
+      <div class="pricing-card">
+        <h3>📘 Grades 6–8</h3>
+        <div class="price">₹350<span style="font-size:1rem;">/hour</span></div>
+        <ul><li><i class="fas fa-clock"></i> 60–75 min sessions</li><li><i class="fas fa-users"></i> Personal / Group classes</li><li><i class="fas fa-calendar-week"></i> Flexible scheduling</li></ul>
+      </div>
+      <div class="pricing-card">
+        <h3>📖 Grades 9–10</h3>
+        <div class="price">₹450<span style="font-size:1rem;">/hour</span></div>
+        <ul><li><i class="fas fa-clock"></i> 60–75 min sessions</li><li><i class="fas fa-users"></i> Personal / Group classes</li><li><i class="fas fa-calendar-week"></i> Flexible scheduling</li></ul>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top: 2rem;"><i class="fas fa-graduation-cap"></i> Discounts for siblings & group bookings! <strong>Free demo class available</strong> – <a href="#contact" style="color:#2b6ef0;">request now</a></p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (dummy but realistic) -->
+<section id="testimonials">
+  <div class="container">
+    <h2 class="section-title">💬 Happy <span>Parents & Students</span></h2>
+    <div class="testimonials-grid">
+      <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>“MJ Ma’am made my son Aarav confident in just 2 months. His pronunciation improved dramatically! Thank you.”</p><h4>— Mrs. Priya, parent of grade 4</h4></div>
+      <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>“I love the quizzes and speaking activities! Learning English is so fun now. Best teacher ever.”</p><h4>— Ananya, Grade 7</h4></div>
+      <div class="testi-card"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><p>“MJ’s teaching style is engaging and structured. Our daughter in Australia gained so much confidence!”</p><h4>— Mr. Kapoor (Parent)</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" style="background: #fff8ef;">
+  <div class="container">
+    <h2 class="section-title">📞 Get in <span>Touch</span></h2>
+    <div class="contact-flex">
+      <div class="contact-info">
+        <h3><i class="fas fa-envelope" style="color:#f9b81b;"></i> Email</h3>
+        <p><a href="mailto:mjana2062@gmail.com" style="color:#2b6ef0;">mjana2062@gmail.com</a></p>
+        <h3 style="margin-top: 1.5rem;"><i class="fas fa-phone-alt"></i> Call / WhatsApp</h3>
+        <p><a href="tel:+917989025795" style="color:#2b6ef0;">7980259575</a></p>
+        <h3 style="margin-top: 1.5rem;"><i class="fas fa-map-marker-alt"></i> Classes</h3>
+        <p>Online (Zoom/Google Meet) & Offline batches in your city (limited seats).</p>
+        <div style="margin-top: 2rem;"><i class="fas fa-clock"></i> <strong>Office hours:</strong> Mon-Sat 9am – 7pm</div>
+      </div>
+      <div class="contact-form">
+        <h3>✨ Quick Enquiry</h3>
+        <form id="enrollForm" action="#" method="post">
+          <div class="form-group"><input type="text" id="name" placeholder="Your Name *" required></div>
+          <div class="form-group"><input type="tel" id="phone" placeholder="Phone Number *" required></div>
+          <div class="form-group"><textarea rows="3" id="message" placeholder="Tell us about your child (grade, preferred batch)"></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> Send Message</button>
+          <p style="font-size:0.8rem; margin-top: 10px;">We’ll get back within 24 hours 😊</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 MJ Spoken English Classes – Building confident communicators | 🌟 Summer special batches starting April 9th</p>
+  <p style="margin-top: 8px;"><i class="fas fa-heart" style="color:#f9b81b;"></i> Empowering young minds with love & excellence</p>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const mobileMenu = document.getElementById('mobile-menu');
+  const navLinks = document.getElementById('nav-links');
+  mobileMenu.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+  });
+
+  // Smooth scrolling for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElem = document.querySelector(targetId);
+      if (targetElem) {
+        e.preventDefault();
+        targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // close mobile menu if open
+        if (navLinks.classList.contains('show')) navLinks.classList.remove('show');
+      }
+    });
+  });
+
+  // simple contact form handling (alert + dummy)
+  const contactForm = document.getElementById('enrollForm');
+  if(contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !phone) {
+        alert("Please enter your name and phone number so MJ can contact you.");
+        return;
+      }
+      alert(`Thank you ${name}! MJ will reach you on ${phone} soon regarding summer English classes. 🎉`);
+      // reset form optional
+      contactForm.reset();
+    });
+  }
+
+  // active nav highlight on scroll (basic)
+  const sections = document.querySelectorAll("section");
+  const navItems = document.querySelectorAll(".nav-links a");
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (pageYOffset >= sectionTop) {
+        current = section.getAttribute("id");
+      }
+    });
+    navItems.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+</script>
+</body>
+</html>
